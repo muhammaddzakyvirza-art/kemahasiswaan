@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem Kemahasiswaan – STAI As-Sunnah</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563EB;--navy:#0B2A6F;--sky:#5AB0FF;--ice:#EAF2FF}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(135deg,#DCEAFF,var(--ice) 50%,#D3E6FF);color:var(--navy);min-height:100vh}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.screen{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+.shell{display:flex;flex-wrap:wrap;gap:18px;padding:18px;max-width:1500px;margin:auto}
+nav{flex:1 1 220px;max-width:250px;min-width:200px;background:#fff;border-radius:20px;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+nav .logo{font-size:19px;font-weight:800;padding:0 10px 18px}
+nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;transition:.25s}
+nav a:hover{background:var(--ice);transform:translateX(4px)}nav a.on{background:var(--ice);color:var(--blue);box-shadow:inset 4px 0 var(--blue)}
+main{flex:999 1 560px;min-width:0}
+h1{margin:0 0 16px;font-size:28px;font-weight:800}h3{margin:0 0 12px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;animation:enter .5s both;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,99,235,.16)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.stat{margin:0;color:#fff;background:linear-gradient(135deg,var(--blue),var(--sky))}.stat.n{background:linear-gradient(135deg,var(--navy),var(--blue))}.stat.s{background:linear-gradient(135deg,var(--sky),#8FC8FF);color:var(--navy)}
+.stat small{display:block;font-weight:600;opacity:.9}.stat b{font-size:30px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bar{margin-bottom:12px;font-size:13px;font-weight:700}.bar div{display:flex;justify-content:space-between;margin-bottom:5px}
+.bar i{display:block;height:9px;background:var(--ice);border-radius:9px;overflow:hidden}.bar u{display:block;height:100%;background:var(--blue);border-radius:9px;transform-origin:left;animation:grow .9s .2s both}
+.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(37,99,235,.3)}.btn:disabled{opacity:.6}
+.btn.ghost{background:var(--ice);color:var(--blue)}
+input,select,textarea{font:inherit;font-size:14px;padding:10px 12px;border:2px solid var(--ice);border-radius:10px;color:var(--navy);background:#fff;width:100%}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,.pill:focus-visible,nav a:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+label{display:block;font-size:12px;font-weight:700;color:var(--blue)}label>*{margin-top:5px;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tools .search{flex:1 1 220px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th{text-align:left;color:var(--blue);font-size:12px;padding:10px 8px}td{padding:10px 8px;border-top:1px solid var(--ice)}
+tr{animation:slide .4s both}tbody tr:hover{background:var(--ice)}
+.row{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:10px;animation:slide .4s both}.row:hover{background:var(--ice)}.row span{flex:1;font-weight:700;font-size:14px}.row small{color:var(--blue)}
+.pill{width:44px;height:44px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff;transition:transform .15s}.pill:active{transform:scale(.9)}
+.pill.I{background:var(--sky);border-color:var(--sky);color:var(--navy)}.pill.S{background:var(--ice);border-color:var(--sky);color:var(--navy)}.pill.A{background:var(--navy);border-color:var(--navy)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;font-weight:600;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.err{background:#B42318}
+#login{max-width:380px;margin:12vh auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login" hidden><div class="card"><h1>Masuk</h1><p style="margin-top:-8px">Masukkan token akses (dibuat di Apps Script).</p>
+<label>Token<input id="tk" type="password" autocomplete="current-password"></label><p id="lerr" style="color:#B42318;font-weight:600"></p><button class="btn" id="lbtn">Masuk</button></div></div>
+<div class="shell" id="app" hidden><nav id="nav"></nav><main id="main"></main></div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==='on')Object.assign(e,a[k]);else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k])}c.flat().forEach(x=>e.append(x&&x.nodeType?x:document.createTextNode(x==null?'':x)));return e};
+const $=s=>document.querySelector(s);let token=localStorage.getItem('tk')||'',SCH=null;
+const toast=(m,err)=>{const t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');setTimeout(()=>t.className='',2800)};
+async function api(action,p={}){const r=await fetch(CONFIG.API_URL,{method:'POST',body:JSON.stringify({token,action,...p})});const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data}
+const schema=async()=>SCH||(SCH=await api('schema'));
+const NAV=[['beranda','Beranda','M3 11l9-8 9 8v10H3z'],['mahasiswa','Mahasiswa','M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M17 4a4 4 0 010 7M18 14a5 5 0 014 5v2'],['absensi','Absensi','M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M9 15l2 2 4-4'],['pelanggaran','Pelanggaran','M12 3l10 18H2zM12 10v5M12 18v.5'],['prestasi','Prestasi','M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3'],['arsip','Arsip Dokumen','M4 4h16v5H4zM6 9v11h12V9M10 13h4']];
+const icon=d=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width',20);s.setAttribute('height',20);s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width',1.8);s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);s.append(p);return s};
+const PAGES={};
+const bars=(o,max)=>{const m=max||Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>h('div',{cls:'bar'},h('div',{},h('span',{},k),h('span',{},v.toLocaleString('id'))),h('i',{},h('u',{style:'width:'+(v/m*100)+'%'}))))};
+PAGES.beranda=async()=>{const d=await api('ringkasan'),a=d.absensi,pct=a.total?(a.H/a.total*100).toFixed(1).replace('.',',')+'%':'0%';
+ const st=(l,v,c)=>h('div',{cls:'card stat '+(c||'')},h('small',{},l),h('b',{},v));
+ const kg=d.kegiatan.wajib+d.kegiatan.pilihan+d.kegiatan.hmj;
+ return h('div',{},h('h1',{},'Dashboard Kemahasiswaan'),h('div',{cls:'stats'},st('Mahasiswa',d.mahasiswa.total),st('Total Kegiatan',kg,'n'),st('Catatan Absensi',a.total.toLocaleString('id'),'s'),st('% Kehadiran',pct),st('Pelanggaran',d.pelanggaran.total,'n'),st('Prestasi',d.prestasi,'s'),st('Dokumen Arsip',d.arsip)),
+ h('div',{cls:'cols'},h('div',{cls:'card'},h('h3',{},'Status Kehadiran'),bars({Hadir:a.H||0,Izin:a.I||0,Sakit:a.S||0,Alpa:a.A||0})),h('div',{cls:'card'},h('h3',{},'Mahasiswa per Prodi'),bars(d.mahasiswa.prodi)),h('div',{cls:'card'},h('h3',{},'Mahasiswa per Semester'),bars(d.mahasiswa.semester)),h('div',{cls:'card'},h('h3',{},'Status Target SKPP'),Object.keys(d.skpp).length?bars(d.skpp):'Belum ada data'),h('div',{cls:'card'},h('h3',{},'Kegiatan'),bars({Wajib:d.kegiatan.wajib,Pilihan:d.kegiatan.pilihan,HMJ:d.kegiatan.hmj}))))};
+function formBox(key,sc,done){const S=sc[key],ins={},box=h('div',{cls:'card'},h('h3',{},'Tambah '+S.title)),g=h('div',{cls:'grid2'});
+ S.fields.forEach(f=>{let el;if(f.type==='opt')el=h('select',{},h('option',{value:''},'— pilih —'),f.options.map(o=>h('option',{value:o},o)));else if(f.type==='textarea')el=h('textarea',{rows:2});else el=h('input',{type:f.type==='date'?'date':(f.type==='number'||f.type==='nim')?'number':'text'});ins[f.col]=el;g.append(h('label',{},f.label+(f.req?' *':''),el))});
+ const b=h('button',{cls:'btn',on:{onclick:async()=>{const values={};let miss=false;S.fields.forEach(f=>{const v=ins[f.col].value.trim();if(f.req&&!v)miss=true;if(v)values[f.col]=v});if(miss)return toast('Lengkapi kolom bertanda *',1);b.disabled=true;try{await api('add',{key,values});toast('Tersimpan ke spreadsheet');done()}catch(e){toast(e.message,1);b.disabled=false}}}},'Simpan ke Spreadsheet');
+ box.append(g,b);return box}
+const listPage=key=>async()=>{const [sc,d]=await Promise.all([schema(),api('list',{key})]),body=h('tbody'),q=h('input',{cls:'search',placeholder:'Cari…','aria-label':'Cari'}),holder=h('div');
+ const fill=()=>{const t=q.value.toLowerCase();body.replaceChildren(...d.rows.filter(r=>!t||r.join(' ').toLowerCase().includes(t)).slice(0,300).map((r,i)=>h('tr',{style:'animation-delay:'+Math.min(i,16)*25+'ms'},r.map(c=>h('td',{},c)))))};q.oninput=fill;fill();
+ return h('div',{},h('h1',{},sc[key].title),h('div',{cls:'tools'},q,h('button',{cls:'btn',on:{onclick:()=>holder.replaceChildren(formBox(key,sc,render))}},'+ Tambah')),holder,h('div',{cls:'card tw'},h('table',{},h('thead',{},h('tr',{},d.headers.map(x=>h('th',{},x)))),body)),h('small',{},d.rows.length+' data'))};
+['mahasiswa','pelanggaran','prestasi','arsip'].forEach(k=>PAGES[k]=listPage(k));
+PAGES.absensi=async()=>{const ks=await api('kegiatan'),sel=h('select',{'aria-label':'Kegiatan'},ks.map(k=>h('option',{value:k.col},k.name))),q=h('input',{cls:'search',placeholder:'Cari nama / NIM…'}),list=h('div'),cnt=h('small',{},'0 perubahan'),ord=['H','I','S','A'];let changed={};
+ const save=h('button',{cls:'btn',on:{onclick:async()=>{const items=Object.entries(changed).map(([i,v])=>({i:+i,v}));if(!items.length)return toast('Belum ada perubahan');save.disabled=true;try{await api('absensi_save',{col:+sel.value,items});toast('Absensi tersimpan ke spreadsheet');await load()}catch(e){toast(e.message,1)}save.disabled=false}}},'Simpan Absensi');
+ const load=async()=>{changed={};cnt.textContent='0 perubahan';const rows=await api('absensi_get',{col:+sel.value});
+  list.replaceChildren(...rows.map((r,i)=>{let v=r.v||'H';const b=h('button',{cls:'pill '+v,'aria-label':'Status '+r.nama,on:{onclick:()=>{v=ord[(ord.indexOf(v)+1)%4];b.textContent=v;b.className='pill '+v;if(v===(r.v||'H'))delete changed[r.i];else changed[r.i]=v;cnt.textContent=Object.keys(changed).length+' perubahan'}}},v);
+   const row=h('div',{cls:'row',style:'animation-delay:'+Math.min(i,16)*20+'ms'},h('span',{},r.nama),h('small',{},r.nim),b);row.dataset.t=(r.nama+' '+r.nim).toLowerCase();return row}))};
+ sel.onchange=load;q.oninput=()=>[...list.children].forEach(r=>r.style.display=r.dataset.t.includes(q.value.toLowerCase())?'':'none');await load();
+ return h('div',{},h('h1',{},'Absensi'),h('div',{cls:'card'},h('div',{cls:'tools'},sel,q),h('small',{},'Semua mahasiswa bawaannya H. Ketuk tombol untuk berganti H → I → S → A, lalu simpan.')),h('div',{cls:'card'},list),h('div',{cls:'tools'},save,cnt))};
+async function render(){const id=(location.hash||'#beranda').slice(1);const main=$('#main');
+ $('#nav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));main.replaceChildren(h('div',{cls:'screen'},'Memuat…'));
+ try{const el=await(PAGES[id]||PAGES.beranda)();el.classList.add('screen');main.replaceChildren(el)}catch(e){if(/Token/.test(e.message))return logout();main.replaceChildren(h('div',{cls:'card'},'Gagal memuat: '+e.message))}}
+function logout(){localStorage.removeItem('tk');token='';$('#app').hidden=true;$('#login').hidden=false}
+function start(){$('#login').hidden=true;$('#app').hidden=false;const n=$('#nav');n.replaceChildren(h('div',{cls:'logo'},'Kemahasiswaan'),...NAV.map(([id,l,d])=>{const a=h('a',{href:'#'+id,'data-id':id},l);a.prepend(icon(d));return a}),h('button',{cls:'btn ghost',style:'margin-top:auto',on:{onclick:logout}},'Keluar'));render()}
+window.addEventListener('hashchange',render);
+$('#lbtn').onclick=async()=>{token=$('#tk').value.trim();$('#lerr').textContent='';try{await api('schema');localStorage.setItem('tk',token);start()}catch(e){$('#lerr').textContent=e.message}};
+token?start():$('#login').hidden=false;
+</script>
+</body>
+</html>
