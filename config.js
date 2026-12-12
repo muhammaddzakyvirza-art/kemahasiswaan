@@ -1,0 +1,1 @@
+window.CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbyJpJA474sIDajDGQH1y1uu3MOi6IiKWk3FRgF7WFIKMCh8ZfT_wORPzEu7BSrhoDrhGw/exec" };
